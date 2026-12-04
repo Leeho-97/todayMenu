@@ -71,6 +71,18 @@ revoke all on table
   public.auth_attempts
 from anon, authenticated;
 
+-- 백엔드(service role)에는 권한을 명시적으로 준다.
+-- 최근 Supabase 프로젝트는 public 테이블 권한을 자동으로 주지 않아, 없으면 "permission denied"가 난다.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table
+  public.users,
+  public.auth_identities,
+  public.sessions,
+  public.password_reset_tokens,
+  public.auth_attempts
+to service_role;
+grant usage, select on sequence public.auth_attempts_id_seq to service_role;
+
 -- 3. 함수 --------------------------------------------------------------------
 
 -- 가입: users와 auth_identities를 한 번에 만든다. 하나만 남는 상태가 없다.

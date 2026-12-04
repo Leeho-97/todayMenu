@@ -32,9 +32,21 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
     return value
   }
 
-  const supabaseUrl = required('SUPABASE_URL')
+  const supabaseUrlRaw = required('SUPABASE_URL')
   const serviceRoleKey = required('SUPABASE_SERVICE_ROLE_KEY')
   const appUrlRaw = required('APP_URL')
+
+  // 대시보드의 API 주소(.../rest/v1/)를 그대로 붙여 넣어도 동작하도록 origin만 쓴다.
+  let supabaseUrl = ''
+  if (supabaseUrlRaw) {
+    try {
+      const parsed = new URL(supabaseUrlRaw)
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('protocol')
+      supabaseUrl = parsed.origin
+    } catch {
+      problems.push('SUPABASE_URL은 https://<프로젝트>.supabase.co 같은 주소여야 합니다.')
+    }
+  }
 
   let appUrl = ''
   if (appUrlRaw) {

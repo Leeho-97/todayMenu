@@ -443,13 +443,14 @@ describe('환경변수', () => {
     }
   })
 
-  it('APP_URL은 origin만 남긴다', () => {
+  it('APP_URL과 SUPABASE_URL은 origin만 남긴다', () => {
     const env = loadEnv({
-      SUPABASE_URL: 'https://x.supabase.co',
+      SUPABASE_URL: 'https://x.supabase.co/rest/v1/',
       SUPABASE_SERVICE_ROLE_KEY: 'key',
       APP_URL: 'https://example.com/',
     })
     expect(env.APP_URL).toBe('https://example.com')
+    expect(env.SUPABASE_URL).toBe('https://x.supabase.co')
     expect(env.MAIL_PROVIDER).toBe('console')
   })
 })
