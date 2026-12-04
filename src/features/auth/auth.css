@@ -1,0 +1,124 @@
+/*
+ * 인증 화면 전용 스타일. 모든 규칙은 .auth-scope 안에서만 동작한다.
+ * 전역 preflight를 넣지 않으므로 이 템플릿을 넣은 프로젝트의 기존 화면은 바뀌지 않는다.
+ * 유틸리티에 important를 붙여, 프로젝트의 전역 스타일(h1, button 등)보다 항상 우선하게 한다.
+ */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) important source(none);
+@source './';
+
+@theme inline {
+  --color-background: var(--auth-background);
+  --color-foreground: var(--auth-foreground);
+  --color-card: var(--auth-card);
+  --color-primary: var(--auth-primary);
+  --color-primary-foreground: var(--auth-primary-foreground);
+  --color-muted: var(--auth-muted);
+  --color-muted-foreground: var(--auth-muted-foreground);
+  --color-border: var(--auth-border);
+  --color-input: var(--auth-input);
+  --color-ring: var(--auth-ring);
+  --color-destructive: var(--auth-destructive);
+  --color-destructive-soft: var(--auth-destructive-soft);
+  --color-success: var(--auth-success);
+  --color-success-soft: var(--auth-success-soft);
+}
+
+/* 색상 토큰. 서비스 색에 맞추려면 여기만 바꾼다. */
+.auth-scope {
+  --auth-background: oklch(0.985 0.002 250);
+  --auth-foreground: oklch(0.21 0.01 260);
+  --auth-card: oklch(1 0 0);
+  --auth-primary: oklch(0.27 0.02 260);
+  --auth-primary-foreground: oklch(0.985 0 0);
+  --auth-muted: oklch(0.96 0.004 250);
+  --auth-muted-foreground: oklch(0.48 0.015 260);
+  --auth-border: oklch(0.91 0.005 250);
+  --auth-input: oklch(0.82 0.008 250);
+  --auth-ring: oklch(0.55 0.08 255);
+  --auth-destructive: oklch(0.5 0.19 27);
+  --auth-destructive-soft: oklch(0.96 0.02 25);
+  --auth-success: oklch(0.45 0.11 155);
+  --auth-success-soft: oklch(0.96 0.03 155);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-scope {
+    --auth-background: oklch(0.17 0.008 260);
+    --auth-foreground: oklch(0.95 0.003 250);
+    --auth-card: oklch(0.21 0.01 260);
+    --auth-primary: oklch(0.93 0.004 250);
+    --auth-primary-foreground: oklch(0.2 0.01 260);
+    --auth-muted: oklch(0.26 0.01 260);
+    --auth-muted-foreground: oklch(0.72 0.012 255);
+    --auth-border: oklch(0.3 0.01 260);
+    --auth-input: oklch(0.42 0.012 260);
+    --auth-ring: oklch(0.7 0.08 255);
+    --auth-destructive: oklch(0.72 0.16 25);
+    --auth-destructive-soft: oklch(0.27 0.05 25);
+    --auth-success: oklch(0.76 0.13 155);
+    --auth-success-soft: oklch(0.27 0.04 155);
+  }
+}
+
+/* 범위 안에서만 동작하는 최소 리셋 (Tailwind preflight의 필요한 부분) */
+.auth-scope,
+.auth-scope *,
+.auth-scope ::before,
+.auth-scope ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+.auth-scope {
+  color: var(--auth-foreground);
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  /* 한글은 어절 단위로 줄을 바꾼다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+.auth-scope :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.auth-scope a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.auth-scope :is(button, input) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.auth-scope button:not(:disabled) {
+  cursor: pointer;
+}
+
+.auth-scope :is(ol, ul) {
+  list-style: none;
+}
+
+.auth-scope svg {
+  display: block;
+}
+
+.auth-scope ::placeholder {
+  color: var(--auth-muted-foreground);
+  opacity: 1;
+}
